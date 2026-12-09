@@ -1,57 +1,74 @@
 <div align="center">
-  Client Hub App
 
-A modern and responsive React application designed to manage client data efficiently, consuming the Django REST API with JWT authentication.
+# Client Hub App
 
-[![React](https://img.shields.io/badge/React-18.2.0-61DAFB?logo=react&logoColor=white)](https://react.dev/)
-[![Axios](https://img.shields.io/badge/Axios-1.6-5A29E4?logo=axios&logoColor=white)](https://axios-http.com/)
-[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+**Front-end em React e TypeScript para cadastro de clientes, com login JWT e mapa pelo CEP, consumindo a Client Hub API.**
+
+![Linguagem](https://img.shields.io/github/languages/top/Sena32/client-hub-app)
+![Status](https://img.shields.io/badge/status-estudo-yellow)
+
+[Documentação](docs/) · [Reportar problema](https://github.com/Sena32/client-hub-app/issues)
 
 </div>
 
----
-### 🧠 **Sobre o projeto**
+## Sobre
 
-O **Client Hub App** é uma aplicação React criada para consumir a **API Client Hub** (Django REST).  
-Ela permite **visualizar, cadastrar e gerenciar clientes**, além de realizar **autenticação via JWT**.
+Aplicação feita em 2021 como desafio técnico. Ela consome a [client-hub-api](https://github.com/Sena32/client-hub-api) (Django REST) para autenticar usuários com JWT e gerenciar clientes, e mostra no mapa o endereço buscado pelo CEP.
 
-A interface foi construída com **React**, **Axios** e **React Router**, priorizando **simplicidade**, **performance** e **experiência do usuário**.
+## Funcionalidades
 
----
+- Login com JWT e cadastro de usuário
+- Listagem, cadastro, edição e exclusão de clientes
+- Busca de coordenadas pelo CEP (Google Geocoding) e exibição no mapa
+- Token enviado automaticamente nas requisições, com logout em respostas 401 e 403
 
-## 🧠 Funcionalidades
+## Stack
 
-- 🔐 Login e registro de usuários com JWT  
-- 👥 Listagem e gerenciamento de clientes  
-- 🔄 Consumo da API com `Axios`  
-- ⚡ Build rápido com `Vite`  
-- 🎨 Interface responsiva e moderna  
+React 17 · TypeScript · Redux + Redux-Saga · Formik · styled-components · React-Bootstrap · Material-UI · Axios · google-map-react
 
----
+## Como rodar
 
-### 🧱 **Stack utilizada**
-
-| Tipo | Tecnologias |
-|------|--------------|
-| **Linguagem** | JavaScript |
-| **Framework** | React |
-| **Estilo** | HTML / CSS / Bootstrap |
-| **Outros** | Docker / Makefile |
-
----
-### 🧪 **Como executar localmente**
+Pré-requisitos: Node.js e a [client-hub-api](https://github.com/Sena32/client-hub-api) rodando em `http://localhost:8000`.
 
 ```bash
-# Clone este repositório
-git clone https://github.com/Sena32/client-hub-app.git
-
-# Acesse a pasta do projeto
-cd client-hub-app
+yarn install   # ou npm install
+yarn start     # abre em https://localhost:3000
 ```
-<br />
-<div align="center">
-  <small>Developed by Ailton de Sena Pinheiro - 09/2021</small>
 
-  [![GitHub Badge](https://img.shields.io/badge/Ailton_Sena-000?style=for-the-badge&logo=github&logoColor=white&link=https://www.linkedin.com/in/ailtonsenap)](https://github.com/Sena32/)
-    [![Linkedin Badge](https://img.shields.io/badge/Ailton_Sena-000?style=for-the-badge&logo=linkedin&logoColor=white&link=https://www.linkedin.com/in/ailtonsenap)](https://www.linkedin.com/in/ailtonsenap/) 
+Variáveis de ambiente e configuração do mapa em [docs/SETUP.md](docs/SETUP.md).
+
+## Testes
+
+Ainda não há testes automatizados. Próximo passo: testes das sagas e do formulário de cliente com Testing Library.
+
+## Documentação
+
+- [Arquitetura](docs/ARCHITECTURE.md): rotas, estado com Redux-Saga, integração com a API e pontos de atenção
+- [Setup](docs/SETUP.md): variáveis de ambiente, chave do Google Maps e execução
+
+## O que estudei aqui
+
+- React com TypeScript e estado global com Redux-Saga (padrão ducks)
+- Autenticação JWT no front-end com interceptor do Axios
+- Formulários com Formik e integração com mapas e geocodificação
+- Integração entre front-end e uma API Django REST
+
+## Roadmap
+
+- [x] Login, cadastro de usuário e CRUD de clientes
+- [x] Mapa a partir do CEP
+- [ ] Ler a chave do Google Maps só de variável de ambiente e tirar o `.env` do repositório
+- [ ] Corrigir a sessão que se perde ao recarregar a página e o usuário fixo no `AuthProvider`
+- [ ] Tratar CEP sem resultado e não engolir erros no interceptor
+- [ ] Remover sobras de template (módulo `books` e barra lateral duplicada)
+- [ ] Testes e migração do Create React App para Vite
+
+---
+<div align="center">
+
+Feito por <a href="https://github.com/Sena32">Ailton Sena</a>
+
+[![GitHub Badge](https://img.shields.io/badge/Ailton_Sena-000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Sena32/)
+[![Linkedin Badge](https://img.shields.io/badge/Ailton_Sena-000?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ailtonsenap/)
+
 </div>
